@@ -1,0 +1,42 @@
+# Private setup guide (excluded from git)
+SETUP_GUIDE.md
+
+# Credentials and secrets
+*.pem
+*.key
+*.crt
+*.pfx
+.env
+*.env
+credentials*
+secrets*
+
+# SIEM configs with sensitive data
+configs/*/elasticsearch.yml
+configs/*/kibana.yml
+configs/*/wazuh*.yml
+configs/*/filebeat*.yml
+configs/*/winlogbeat*.yml
+configs/*/auditbeat*.yml
+configs/*/suricata*.yaml
+configs/*/zeek*.cfg
+
+# Logs and data
+*.log
+data/
+logs/
+*.pcap
+*.evtx
+
+# VM files
+*.qcow2
+*.vdi
+*.vmdk
+*.iso
+
+# OS
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
