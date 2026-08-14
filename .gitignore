@@ -1,6 +1,10 @@
 # Private setup guide (excluded from git)
 SETUP_GUIDE.md
 
+# Project management files
+TODO.md
+ROADMAP.md
+
 # Credentials and secrets
 *.pem
 *.key

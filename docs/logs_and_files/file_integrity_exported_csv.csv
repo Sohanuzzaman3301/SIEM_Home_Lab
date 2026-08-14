@@ -1,0 +1,11 @@
+timestamp,agent.name,syscheck.path,syscheck.event,rule.description,rule.level,rule.id
+"Jul 29, 2026 @ 23:01:50.127",DESKTOP-CJD72P2,c:\windows\system32\drivers\etc\hosts,modified,Integrity checksum changed.,7,550
+"Jul 29, 2026 @ 20:56:46.679",DESKTOP-CJD72P2,c:\users\win_lab_pc\test\test_widows_malware.ps1.txt,added,File added to the system.,5,554
+"Jul 29, 2026 @ 20:56:46.572",DESKTOP-CJD72P2,c:\users\win_lab_pc\test\test_widows_malware.ps.txt,deleted,File deleted.,7,553
+"Jul 29, 2026 @ 20:56:36.497",DESKTOP-CJD72P2,c:\users\win_lab_pc\test\test_widows_malware.ps.txt,added,File added to the system.,5,554
+"Jul 29, 2026 @ 20:56:36.381",DESKTOP-CJD72P2,c:\users\win_lab_pc\test\test_widows_malware.p.txt,deleted,File deleted.,7,553
+"Jul 29, 2026 @ 20:56:27.187",DESKTOP-CJD72P2,c:\users\win_lab_pc\test\test_widows_malware.p.txt,added,File added to the system.,5,554
+"Jul 29, 2026 @ 20:56:27.145",DESKTOP-CJD72P2,c:\users\win_lab_pc\test\new text document.txt,deleted,File deleted.,7,553
+"Jul 29, 2026 @ 20:56:13.400",DESKTOP-CJD72P2,c:\users\win_lab_pc\test\new text document.txt,added,File added to the system.,5,554
+"Jul 29, 2026 @ 17:09:21.669",ubuntu-lab-Standard-PC-Q35-ICH9-2009,/var/www/html/DVWA/newbackdoor.test,added,File added to the system.,5,554
+"Jul 29, 2026 @ 17:03:53.748",ubuntu-lab-Standard-PC-Q35-ICH9-2009,/var/www/html/DVWA/newbackdoor.pl,added,File added to the system.,5,554

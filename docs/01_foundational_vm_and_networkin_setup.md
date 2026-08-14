@@ -128,6 +128,7 @@ The Windows installation followed the standard process - I installed Windows 10 
 To ensure consistent network configuration and simplify the management of the SIEM environment, I configured static IP addresses for all virtual machines. Using fixed IPs makes agent configuration clearer and documentation more precise.
 
 **IP Address Assignment:**
+
 - Ubuntu Server (Wazuh Server): 192.168.122.100
 - Windows 10 VM: 192.168.122.102
 - Kali Linux VM: 192.168.122.103
@@ -138,6 +139,7 @@ I configured the static IP addresses by modifying the network settings within ea
 ![Static IP Configuration](../Images/static_ip_configuration.png)
 
 This static IP configuration ensures that:
+
 - Wazuh agents can reliably connect to the server at a known address
 - Network documentation remains accurate across reboots
 - Troubleshooting is simplified with predictable addressing
