@@ -17,12 +17,12 @@ This project builds a complete SIEM homelab environment using virtual machines t
 
 ## Documentation & Project Modules
 
-1. **[01 - Foundational VM and Network Setup](docs/01_foundational_vm_and_networkin_setup.md)** - KVM/virt-manager setup, isolated NAT network, static IP configuration.
-2. **[02 - Wazuh SIEM Installation](docs/02_WAZUH_Install.md)** - Wazuh 4.14 Manager deployment, agent enrollment on Ubuntu, Kali, and Windows.
-3. **[03 - Directory Monitoring & File Integrity (FIM)](docs/03_directory_monitoring_and_file_integrity.md)** - Real-time file integrity monitoring (`syscheck`) on `/etc`, `/var/www/html`, and Windows system folders.
-4. **[04 - Telemetry Enrichment & Attack Simulation](docs/04_telemetry_and_attack_simulation.md)** - Sysmon deployment, HTTP brute-forcing on DVWA, encoded PowerShell payloads, and Nmap port scanning.
-5. **[05 - Custom Detection Rules & MITRE Mapping](docs/05_custom_rules_and_mitre_mapping.md)** - Custom XML rule creation (`local_rules.xml`), severity tuning, and mapping to MITRE ATT&CK techniques.
-6. **[06 - SOC Incident Investigation Report](docs/06_soc_incident_report.md)** - Real-world SOC triage report covering payload decoding, timeline, MITRE mapping, and containment.
+- [x] **[01 - Foundational VM and Network Setup](docs/01_foundational_vm_and_networkin_setup.md)** - KVM/virt-manager setup, isolated NAT network, static IP configuration.
+- [x] **[02 - Wazuh SIEM Installation](docs/02_WAZUH_Install.md)** - Wazuh 4.14 Manager deployment, agent enrollment on Ubuntu, Kali, and Windows.
+- [x] **[03 - Directory Monitoring & File Integrity (FIM)](docs/03_directory_monitoring_and_file_integrity.md)** - Real-time file integrity monitoring (`syscheck`) on `/etc`, `/var/www/html`, and Windows system folders.
+- [x] **[04 - Telemetry Enrichment & Attack Simulation](docs/04_telemetry_and_attack_simulation.md)** - Sysmon deployment, HTTP brute-forcing on DVWA, encoded PowerShell payloads, and Nmap port scanning.
+- [ ] **[05 - Custom Detection Rules & MITRE Mapping](docs/05_custom_rules_and_mitre_mapping.md)** - Custom XML rule creation (`local_rules.xml`), severity tuning, and mapping to MITRE ATT&CK techniques. *Ongoing.*
+- [ ] **[06 - SOC Incident Investigation Report](docs/06_soc_incident_report.md)** - Real-world SOC triage report covering payload decoding, timeline, MITRE mapping, and containment. *Ongoing.*
 
 ## Architecture
 

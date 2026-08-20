@@ -13,6 +13,7 @@ This document details how telemetry (Sysmon, Syslog, Web server logs) was config
 **Windows Endpoint Telemetry (Sysmon).** Standard Windows Event Logs miss process command-line arguments and network connections — **Sysmon (System Monitor)** fills this gap.
 
 1. Downloaded Sysmon on the Windows 10 VM (`192.168.122.102`).
+
 2. Downloaded SwiftOnSecurity's optimized Sysmon configuration XML:
 
    ```powershell
@@ -63,36 +64,45 @@ Target: DVWA on Ubuntu Server (`http://192.168.122.100:8081`) · Attacker: Kali 
 1. **Hydra HTTP POST Brute Force:**
 
    ```bash
-   hydra -l admin -P /usr/share/wordlists/rockyou.txt 192.168.122.100 http-post-form "/dvwa/login.php:username=^USER^&password=^PASS^&Login=Login:F=login.php" -V
+   hydra -l admin -P /usr/share/wordlists/rockyou.txt -s 8081 192.168.122.100 http-post-form "/DVWA/login.php:username=^USER^&password=^PASS^&Login=Login:F=login.php" -V
    ```
 
 2. **Nikto Web Vulnerability Scan:**
 
    ```bash
-   nikto -h http://192.168.122.100:8081/dvwa/
+   nikto -h http://192.168.122.100:8081/DVWA/
    ```
 
-Expected telemetry: multiple HTTP 200/401 status codes in Apache access logs; high rate of failed login requests triggering Wazuh Rule `31101` or `5712`.
+![DVWA brute-force dashboard](images/04_dvwa_screenshot.png)
 
-**Scenario 2: Malicious PowerShell Encoded Command Execution (MITRE T1059.001)**
+```DQL
+agent.name: ubuntu* AND data.url: *DVWA*
+```
+
+**Scenario 2: Malicious PowerShell Discovery Command Execution (MITRE T1059.001)**
 Target: Windows 10 VM (`192.168.122.102`)
 
-Attackers often obscure payloads using Base64 encoded PowerShell commands to bypass basic signature filters.
+Attackers commonly use PowerShell to run discovery commands like `whoami` and `ipconfig /all` during the initial-foothold phase. Running these directly is the base behavior that obfuscated variants (Base64 `-e`) are built on — so capture the simple case first, then layer on the encoding flags.
 
-1. Generated encoded string on Kali:
-
-   ```bash
-   echo "Whoami; ipconfig /all" | iconv -t UTF-16LE | base64 -w 0
-   # Output e.g.: V2hvYW1pOyBpcGNvbmZpZyAvYWxs
-   ```
-
-2. Executed command on Windows 10 PowerShell:
+1. Executed discovery commands in an elevated PowerShell console on Windows 10:
 
    ```powershell
-   powershell.exe -e V2hvYW1pOyBpcGNvbmZpZyAvYWxs
+   powershell.exe -c whoami; ipconfig /all
    ```
 
-Expected telemetry: Sysmon Event ID 1 (Process Creation); Windows Event ID 4688; Wazuh alert for `powershell.exe` invoked with `-e` or `-encodedcommand`.
+2. Each command spawns a child process, captured by Sysmon as **Event ID 1 (Process Creation)** with the full command line and parent/child chain.
+
+Expected telemetry: Sysmon Event ID 1 for `whoami.exe` and `ipconfig.exe`; Wazuh alert in the Sysmon EID 1 detection group (rule 92031, level 3).
+
+![Wazuh Discover showing Sysmon Event ID 1 for whoami/ipconfig on agent 001](images/04_sysmon_whoami_ipconfig.png)
+
+Filter by agent ID and Sysmon Event ID 1 in Discover:
+
+```
+agent.id: 001 AND data.win.system.eventID: 1 AND data.win.eventdata.commandLine: (*whoami* OR *ipconfig*)
+```
+
+**Trap:** the command must be run *after* Sysmon is installed and the agent's `eventchannel` block is active and the service restarted — anything run before that is never captured. Also, non-elevated vs elevated consoles produce different capture outcomes, so run the test in the same context the agent runs in.
 
 **Scenario 3: Network Reconnaissance Scan (MITRE T1046)**
 Target: Entire Subnet (`192.168.122.0/24`)
@@ -110,6 +120,30 @@ Expected telemetry: system firewall/packet logs or multiple connection attempts 
 1. Filtered events by `agent.ip: 192.168.122.102` (Windows) or `agent.ip: 192.168.122.100` (Ubuntu).
 2. Noted event timelines, process execution chains (`parent_process_name` -> `process_name`), and IP addresses.
 3. Used observed gaps to feed into **Phase 04: Custom Detection Rule Writing**.
+
+---
+
+## Troubleshooting: Apache Access Logs Not Reaching Wazuh
+
+DVWA on `:8081` is an Apache vhost, so its access traffic goes to `/var/log/apache2/other_vhosts_access.log`, not `/var/log/apache2/access.log` (which was empty). Wazuh was watching the empty `access.log`, so no access events ever arrived — `url: *DVWA*` returned nothing.
+
+**Fix:** point the localfile at the real log path, restart the manager, regenerate traffic.
+
+```xml
+<localfile>
+  <location>/var/log/apache2/other_vhosts_access.log</location>
+  <log_format>apache</log_format>
+</localfile>
+```
+
+```bash
+sudo systemctl restart wazuh-manager
+curl http://192.168.122.100:8081/DVWA/
+```
+
+**Verify:** `grep -c "GET /DVWA" /var/ossec/logs/archives/archives.log` > 0, then `url: *DVWA*` in Discover returns the scan hits.
+
+**Lesson:** check where a file is *actually written* (vhosts, `apachectl -S`) before trusting a watched path.
 
 ---
 
